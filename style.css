@@ -1,0 +1,653 @@
+/* =========================================================
+   NYEMBWE — Cuisine gabonaise, Libreville
+   Feuille de style principale
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Palette inspirée de la forêt équatoriale et de l'huile de palme */
+  --vert-foret: #1f4d2c;
+  --vert-profond: #163a21;
+  --creme: #fbf3e7;
+  --creme-clair: #fffbf3;
+  --ocre: #d98a33;
+  --terre: #6e3b23;
+  --or-raphia: #c9a227;
+  --encre: #3a2e22;
+  --ligne: rgba(58, 46, 34, 0.14);
+
+  /* Typographie */
+  --police-titre: "Fraunces", "Georgia", serif;
+  --police-texte: "Work Sans", "Segoe UI", sans-serif;
+  --police-mono: "JetBrains Mono", monospace;
+
+  /* Rythme */
+  --marge-page: clamp(1.25rem, 4vw, 4rem);
+  --rayon: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  color: var(--encre);
+  background: var(--creme);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  color: var(--vert-profond);
+  margin: 0 0 0.5em 0;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+.eyebrow {
+  font-family: var(--police-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ocre);
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 0.75em 1.4em;
+  border-radius: var(--rayon);
+  border: 1px solid var(--vert-profond);
+  color: var(--vert-profond);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bouton:hover {
+  background: var(--vert-profond);
+  color: var(--creme-clair);
+  transform: translateY(-1px);
+}
+
+.bouton--plein {
+  background: var(--vert-profond);
+  color: var(--creme-clair);
+  border-color: var(--vert-profond);
+}
+
+.bouton--plein:hover {
+  background: var(--ocre);
+  border-color: var(--ocre);
+  color: var(--vert-profond);
+}
+
+/* =========================================================
+   EN-TÊTE — barre de navigation en Flexbox
+   ========================================================= */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(251, 243, 231, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.nav {
+  /* Flexbox : logo à gauche, liens à droite, alignés verticalement */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem var(--marge-page);
+}
+
+.nav__logo {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--vert-profond);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.nav__logo span {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  color: var(--ocre);
+  font-weight: 500;
+}
+
+.nav__liens {
+  /* Les 3 liens de navigation, alignés en ligne et espacés uniformément */
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__liens a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: var(--encre);
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.nav__liens a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--ocre);
+  transition: width 0.25s ease;
+}
+
+.nav__liens a:hover::after,
+.nav__liens a[aria-current="page"]::after {
+  width: 100%;
+}
+
+.nav__liens a[aria-current="page"] {
+  color: var(--terre);
+  font-weight: 500;
+}
+
+/* =========================================================
+   MISE EN PAGE GÉNÉRALE
+   ========================================================= */
+
+.section {
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--marge-page);
+}
+
+.section--sombre {
+  background: var(--vert-profond);
+  color: var(--creme);
+}
+
+.section--sombre h2 {
+  color: var(--creme);
+}
+
+.section__entete {
+  max-width: 42rem;
+  margin: 0 0 2.5rem 0;
+}
+
+.section__entete h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+/* =========================================================
+   HÉRO (page d'accueil) — Flexbox : image / texte
+   qui passe en colonne sur petit écran
+   ========================================================= */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 8vw, 6rem) var(--marge-page);
+}
+
+.hero__texte {
+  flex: 1 1 420px;
+}
+
+.hero__visuel {
+  flex: 1 1 360px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin-top: 0.4rem;
+}
+
+.hero p {
+  max-width: 34rem;
+  font-size: 1.05rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+/* Motif de vannerie en raphia, réalisé en CSS pur */
+.panier {
+  width: min(320px, 70vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      var(--ocre) 0deg 6deg,
+      var(--terre) 6deg 12deg
+    );
+  position: relative;
+  box-shadow: 0 30px 60px -20px rgba(31, 77, 44, 0.4);
+  animation: tourner 26s linear infinite;
+}
+
+.panier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 8deg,
+      var(--vert-foret) 0deg 8deg,
+      var(--vert-profond) 8deg 16deg
+    );
+}
+
+.panier::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: var(--creme);
+}
+
+@keyframes tourner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panier { animation: none; }
+}
+
+/* =========================================================
+   VALEURS / ATOUTS — rangée Flexbox de cartes égales
+   ========================================================= */
+
+.atouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.atout {
+  flex: 1 1 240px;
+  padding: 1.75rem;
+  background: var(--creme-clair);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+}
+
+.atout__numero {
+  font-family: var(--police-mono);
+  color: var(--ocre);
+  font-size: 0.85rem;
+}
+
+.atout h3 {
+  font-size: 1.15rem;
+  margin-top: 0.6rem;
+}
+
+/* =========================================================
+   MENU — grille Flexbox de fiches plats
+   ========================================================= */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filtre {
+  font-family: var(--police-mono);
+  font-size: 0.78rem;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--creme-clair);
+  color: var(--encre);
+}
+
+.filtre--actif {
+  background: var(--vert-profond);
+  color: var(--creme-clair);
+  border-color: var(--vert-profond);
+}
+
+.grille-plats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.plat-fiche {
+  flex: 1 1 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--creme-clair);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.plat-fiche__visuel {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--police-titre);
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--creme-clair);
+}
+
+.plat-fiche__corps {
+  padding: 1.1rem 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.plat-fiche__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.plat-fiche__ref {
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  color: var(--vert-foret);
+}
+
+.plat-fiche__prix {
+  font-family: var(--police-mono);
+  font-weight: 500;
+  color: var(--terre);
+}
+
+.plat-fiche h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.15rem;
+}
+
+.plat-fiche__origine {
+  font-size: 0.9rem;
+  color: var(--encre);
+  opacity: 0.75;
+  margin-bottom: 0.6rem;
+}
+
+/* Palette tournante pour les visuels générés en CSS */
+.visuel-1 { background: linear-gradient(155deg, var(--terre), #93582f); }
+.visuel-2 { background: linear-gradient(155deg, var(--vert-foret), #2f6b41); }
+.visuel-3 { background: linear-gradient(155deg, var(--ocre), #e8a95c); }
+.visuel-4 { background: linear-gradient(155deg, var(--vert-profond), #234c30); }
+.visuel-5 { background: linear-gradient(155deg, var(--or-raphia), #e0bc4f); }
+.visuel-6 { background: linear-gradient(155deg, #7a4a2e, #a8703f); }
+
+/* =========================================================
+   CONTACT — Flexbox : infos / formulaire côte à côte
+   ========================================================= */
+
+.contact-mise-en-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.contact-infos {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.contact-bloc h3 {
+  font-size: 1rem;
+  color: var(--ocre);
+  font-family: var(--police-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.horaires {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.horaires li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--ligne);
+  font-size: 0.95rem;
+}
+
+.horaires li span:last-child {
+  font-family: var(--police-mono);
+  color: var(--encre);
+}
+
+.contact-formulaire {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: var(--creme-clair);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.champ label {
+  font-size: 0.82rem;
+  font-family: var(--police-mono);
+  color: var(--encre);
+}
+
+.champ input,
+.champ textarea,
+.champ select {
+  font-family: var(--police-texte);
+  font-size: 0.95rem;
+  padding: 0.7em 0.8em;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--creme);
+  color: var(--encre);
+}
+
+.champ input:focus,
+.champ textarea:focus,
+.champ select:focus {
+  outline: 2px solid var(--ocre);
+  outline-offset: 1px;
+}
+
+.champ-ligne {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.champ-ligne .champ {
+  flex: 1 1 160px;
+}
+
+.carte {
+  margin-top: 1.6rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.carte iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  display: block;
+}
+
+/* =========================================================
+   PIED DE PAGE — Flexbox en colonnes
+   ========================================================= */
+
+.pied {
+  background: var(--vert-profond);
+  color: var(--creme);
+  padding: 3rem var(--marge-page) 2rem;
+}
+
+.pied__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: space-between;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(251, 243, 231, 0.15);
+}
+
+.pied__colonne {
+  flex: 1 1 200px;
+}
+
+.pied__colonne h4 {
+  font-family: var(--police-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ocre);
+  margin-bottom: 0.9rem;
+}
+
+.pied__colonne ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pied__colonne a {
+  text-decoration: none;
+  color: var(--creme);
+  opacity: 0.85;
+  font-size: 0.92rem;
+}
+
+.pied__colonne a:hover {
+  opacity: 1;
+  color: var(--ocre);
+}
+
+.pied__bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  font-family: var(--police-mono);
+  opacity: 0.7;
+}
+
+/* =========================================================
+   RESPONSIVE — le comportement Flexbox change de sens
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .nav {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav__liens {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .plat-fiche__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .pied__bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
